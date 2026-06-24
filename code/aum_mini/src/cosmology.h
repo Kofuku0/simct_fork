@@ -68,11 +68,16 @@ class cosmology
     private:
     /// Some constants
 #ifndef SWIG
-    const static double kmpspMpctoGyr=977.813952;
-    const static double gee=4.2994e-9;
-    const static double c=299792.458;
-    const static double e=2.71828183;
+    //khushi edit
+    //const static double kmpspMpctoGyr=977.813952;
+    //const static double gee=4.2994e-9;
+    //const static double c=299792.458;
+    //const static double e=2.71828183;
 
+    double kmpspMpctoGyr;
+    double gee;
+    double c;
+    double e;
 #else
     const double kmpspMpctoGyr=977.813952;
     const double gee=4.2994e-9;
@@ -118,8 +123,12 @@ class cosmology
     double PSL0_dlow, PSL0_dhigh;
     double PSL0_xlow,PSL0_ylow,PSL0_xhigh,PSL0_yhigh;
 #ifndef SWIG
-    const static double kmin=-5.0;
-    const static double kmax=8.0;
+    //khushi
+    //const static double kmin=-5.0;
+    //const static double kmax=8.0;
+
+    double kmin;
+    double kmax;
 #else
     const double kmin=-5.0;
     const double kmax=8.0;
@@ -127,10 +136,15 @@ class cosmology
 
     /// Numerical interpolation for ukofm
 #ifndef SWIG
-    const static double cmin=-1.0;
-    const static double cmax=3.5;
-    const static double krsmax= 8.0;
-    const static double krsmin=-6.0;
+    //const static double cmin=-1.0;
+    //const static double cmax=3.5;
+    //const static double krsmax= 8.0;
+    //const static double krsmin=-6.0;
+    //const static int Nuk=100;
+    double cmin;
+    double cmax;
+    double krsmax;
+    double krsmin;
     const static int Nuk=100;
 #else
     const double cmin=-1.0;

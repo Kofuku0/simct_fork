@@ -24,7 +24,19 @@ cosmology::cosmology()
  *  and output to the log
  * */
 void cosmology::initialize()
-{
+{   /// Fix some constants: khushi edit
+    kmpspMpctoGyr=977.813952;
+    gee=4.2994e-9;
+    c=299792.458;
+    e=2.71828183;
+    kmin=-5.0;
+    kmax=8.0;
+    cmin=-1.0;
+    cmax=3.5;
+    krsmax=8.0;
+    krsmin=-6.0;
+    //khushi edit ends here
+
     /// Initialize options
     opt_mf=1;
     opt_b=1;
