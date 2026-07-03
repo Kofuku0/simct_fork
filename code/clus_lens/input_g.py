@@ -7,11 +7,14 @@ from math import *
 ## Setting up Cosmology
 ##################
 ## Add the full path to aum_mini and the configfile below
-ff=open("/disk2/anupreeta/simcode/aum_mini/configfile");
+#ff=open("/disk2/anupreeta/simcode/aum_mini/configfile");
+#khushi edit
+ff=open("/mnt/home/student/ckhushi/softwares/simct/code/aum_mini/configfile");
 for line in ff:
     linecont=line.strip("\n")[1:];
-    sys.path.append("/disk2/anupreeta/simcode/aum_mini/"+linecont);
-
+    #sys.path.append("/disk2/anupreeta/simcode/aum_mini/"+linecont);
+    # khushi edit
+    sys.path.append("/mnt/home/student/ckhushi/softwares/simct/code/aum_mini/"+linecont);
 import cosmology as c
 
 p=c.cosmo();
@@ -40,8 +43,9 @@ bkggalcatalog="../../catalogs/inp_gal_bkg_cat.txt"
 fileforkappa="FileFor_Kappa_s_R_s.dat"
 
 ## Path to keeton's lensmodel executable
-lenscode="/home/anupreeta/soft/lensmodel"
-
+#lenscode="/home/anupreeta/soft/lensmodel"
+#khushi edit
+lenscode="/mnt/home/student/ckhushi/softwares/bin/lensmodel"
 ## Constants
 gee=4.2994e-9;   ##Mpc/Msun (Km/s)**2
 cspd=299792.458; ##km/s
@@ -53,7 +57,9 @@ pixsc=0.186;
 zpt=30;
 
 ## No. of processors to use when running this code
-Nproc=22;
+#Nproc=22;
+# added by khushi ... previosuly nproc = 22
+Nproc=4;
 
 ## See srcprop.py
 ##################

@@ -3,7 +3,8 @@ from math import *
 import numpy as np
 from subprocess import call
 import os
-import pyfits
+#commented out by khushi
+#import pyfits
 from scipy.interpolate import interp1d
 import srclensprop as slp
 from input_g import *
@@ -58,20 +59,21 @@ def getcsarea(kappa,rscale,gposx,gposy,reinst,ell,ell_pa,ii,pixsc,num):
 ## Initialize the spline for lens cross-section
 def init_crosssect(kappa1,rscale,vdisp,gpx,gpy,ell,ellpa,zred,cnt,pixsc,num,zzmin,zzmax):
     global cross_sect_spl,init_cs_spl;
+    import glafic_csarea as gca
+    ## rscale arrives in PIXELS (main.py); glafic wants arcsec
+    rs_arcsec = rscale*pixsc;
+    ## member positions arrive in PIXELS; glafic wants arcsec
+    gpx_as = np.atleast_1d(gpx)*pixsc;
+    gpy_as = np.atleast_1d(gpy)*pixsc;
     zz=np.arange(zzmin,zzmax+(zzmax-zzmin)/10,(zzmax-zzmin)/10);
     csarea=zz*0.;
     for ii in range(zz.size):
-	reinst,Drat=slp.getreinst2(zred,zz[ii],vdisp);
-	kappa=kappa1/Drat;
-	csarea[ii]=getcsarea(kappa,rscale,gpx,gpy,reinst*(206264.8/pixsc),ell,ellpa,cnt,pixsc,num);
-    
+        tag="%s_%d_%d"%(str(cnt),num,ii);
+        csarea[ii]=gca.getcsarea_glafic(kappa1,rs_arcsec,zred,zz[ii],
+                                        gpx_as,gpy_as,vdisp,ell,ellpa,tag);
     cross_sect_spl=interp1d(zz,csarea,kind='cubic');
     init_cs_spl=1;
-    #print "Initialized cross-section spline";
-    
 
-## Calculate positions of sources and corresponding fluxes of the lensed images
-## for each lens
 def srcpos(kappa,rscale,reinst,gposx,gposy,ell,ell_pa,glno,nsrc,gid,num):
     ## lcno is the number of lines for the lens components, nfw+iso+iso...
     ## no. of lines to extract from an existing gravlens model file

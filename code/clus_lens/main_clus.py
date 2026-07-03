@@ -3,6 +3,8 @@ from math import *
 import numpy as np
 import sys
 import genimg as gn
+import glafic_srcpos as gsp
+import glafic_genimg as gg
 import srclensprop as slp
 from subprocess import call
 import multiprocessing
@@ -126,7 +128,7 @@ def worker(num,nproc):
 
 	## For each source, extract source position, flux of the 2nd brightest image, total
 	## magnification of the lensed source and number of lensed images
-	srcxt,srcyt,smagt,sumt,imtno=gn.srcpos(kappa[kkl:kkh],rscale[xxl],reinst[kkl:kkh],gposx[xxl:xxh],gposy[xxl:xxh],ell[xxl:xxh],ell_pa[xxl:xxh],ii+1,int(nsrc[kkl]),int(gid[xxl]),num);
+	srcxt,srcyt,smagt,sumt,imtno=gsp.srcpos_forlens(kappa1[xxl],rscale[xxl],zds[xxl],zs0[kkl:kkh],gposx[xxl:xxh],gposy[xxl:xxh],sig[xxl:xxh],ell[xxl:xxh],ell_pa[xxl:xxh],int(gid[xxl]),num);
        
 	cnt=np.arange(kkh-kkl)*0;
         jj=0;
@@ -193,7 +195,7 @@ def worker(num,nproc):
         fp0.write('%d %f %f %s %s %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %d %f %f %f\n'%(gid0[ii],gra0[ii],gdec0[ii],gfld0[ii],indxno0[ii],zd0[ii],gu0[ii],gg0[ii],gr0[ii],gi0[ii],gz0[ii],ell0[ii],ell_pa0[ii],srcx0[ii],srcy0[ii],smu0[ii],smg0[ii],smr0[ii],smi0[ii],smz0[ii],zs_n0[ii],smag0[ii],imno0[ii],ell_s[ii],ell_pa_s[ii],reff_s[ii]));
 
         print "Generating bkg gal lensmodel inp files"
-        gn.genimg_gg(kappa0[ii],rscale[xxl],reinst0[ii],gposx[xxl:xxh],gposy[xxl:xxh],ell[xxl:xxh],ell_pa[xxl:xxh],smu0[ii],smg0[ii],smr0[ii],smi0[ii],smz0[ii],srcx0[ii],srcy0[ii],ell_s[ii],ell_pa_s[ii],reff_s[ii],zpt,gid0[ii],indxno0[ii],int(nsrc[kkl]),num);
+        gg.genimg_gg_glafic(kappa1[xxl],rscale[xxl]*pixsc,zds[xxl],zs_n0[ii],gposx[xxl:xxh]*pixsc,gposy[xxl:xxh]*pixsc,sig[xxl:xxh],ell[xxl:xxh],ell_pa[xxl:xxh],smu0[ii],smg0[ii],smr0[ii],smi0[ii],smz0[ii],srcx0[ii],srcy0[ii],ell_s[ii],ell_pa_s[ii],reff_s[ii]*pixsc,zpt,int(gid0[ii]),indxno0[ii],'%d_%d'%(int(gid0[ii]),num));
     
     print "Saving all the lens+source properties"
     sys.stdout.flush();

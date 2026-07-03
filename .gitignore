@@ -1,0 +1,37 @@
+# ===== generated outputs — never commit =====
+code/*/gout/
+code/*/mck1/
+code/*/mckg/
+code/*/galt/
+code/*/dev_tests/
+code/*/BACKUP_*/
+
+# large data tables
+code/*/FileFor_Kappa_s_R_s.dat
+*.fits
+
+# per-run intermediate catalogs (clus_lens + gal_lens)
+code/*/GALLENSES.*.txt
+code/*/LENCAT.*.txt
+code/*/QSOLENSES.*.txt
+code/*/LOG.*.txt
+code/*/fpar_*.txt
+code/*/all_gal.txt
+code/*/lenscat.txt
+code/*/intmpar.txt
+code/*/finalpar*.txt
+code/*/Crosssect.dat
+code/*/run_phase*.log
+code/*/*.log
+nohup.out
+
+# python bytecode
+*.pyc
+__pycache__/
+
+# backups
+*.lensmodel_bak
+*.bak
+
+# large input catalogs (kept out of git by default)
+catalogs/
